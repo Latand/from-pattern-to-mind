@@ -333,6 +333,10 @@ svg text {
   opacity: 0;
   pointer-events: none;
 }
+.companion{margin:1.35rem 0 0;font-size:1rem;line-height:1.55}
+.companion span{color:var(--mute);margin-right:.65rem}
+.companion a{color:var(--mint);border-color:rgba(94,234,212,.35)}
+.companion a:hover{color:var(--ink)}
 </style>
 <style>
 /* language switch: pinned, unobtrusive, top-right */
@@ -364,6 +368,7 @@ svg text {
   <p class="eyebrow" data-i18n="eyebrow">An essay on patterns and mind</p>
   <h1 data-i18n="h1">From Pattern <em>to</em> Mind</h1>
   <p class="dek" data-i18n="dek">How patterns persist, how organisms maintain themselves, and how minds model what could happen.</p>
+  <p class="companion"><span data-i18n="laws.related">Companion essay</span> <a href="emergent-laws/" data-i18n="laws.link">All physical laws are emergent</a></p>
 </header>
 
 <div class="modeswitch reveal d2" role="group" aria-label="Reading length" data-i18n-aria="aria.mode">
@@ -821,6 +826,7 @@ svg text {
   <p class="kicker k-blue" data-i18n="k.reality"><span class="dot"></span>Reality</p>
   <div class="card-short" data-i18n="reality.short"><h2>Evidence for a pattern</h2><p>Confidence in a pattern grows when independent investigators recover it and use it to make successful predictions or guide interventions. These are criteria for assessing a model, not a definition of everything that exists. The practical distinction is whether contrary evidence leads to revision or is reinterpreted to protect the explanation.</p></div>
   <div class="card-full" data-i18n="reality.full"><h2>Evidence for a pattern</h2><p>A proposed pattern earns confidence when independent investigators can recover it, use it to make predictions, and revise its description when those predictions fail. A model can remain useful within a restricted domain even when a more general account supersedes it. Newtonian mechanics illustrates the distinction between limited applicability and arbitrariness.</p><p>Evidence for a pattern and the existence of that pattern are different questions. An undetected planet does not begin to exist when someone discovers it. A person’s experience also need not be publicly reproducible to be real. Reproducibility is therefore a criterion for shared empirical inquiry, not a complete account of existence.</p><p>Whether patterns exist independently of every possible description remains a metaphysical question. The practical test does not settle it: compare predictions with observations, examine the effects of interventions, and revise the model when it fails. An explanation that accommodates every result without changing gives us no clear way to distinguish success from failure.</p></div>
+  <p class="companion"><span data-i18n="laws.related">Companion essay</span> <a href="emergent-laws/" data-i18n="laws.link">All physical laws are emergent</a></p>
   </section>
   <section id="card-existence" class="scene card is-short" style="background-image:url('fptm-assets/interlude-exist.webp')">
   <button type="button" class="cardtoggle" aria-label="Open full text" data-i18n-aria="aria.detail"></button>
@@ -1237,7 +1243,7 @@ svg text {
 
 
 
-<script src="i18n.js"></script>
+<script src="i18n.js?v=emergent-laws"></script>
 <script>
 /* fptm-language:start */
 (function () {

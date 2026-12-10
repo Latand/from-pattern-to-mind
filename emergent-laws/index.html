@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All physical laws are emergent · From Pattern to Mind</title>
+<meta name="description" content="Could a law hold exactly and still be emergent? Flip the spins in a small model and see how much of its interior you can reconstruct from the boundary.">
+<link rel="canonical" href="https://latand.github.io/from-pattern-to-mind/emergent-laws/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="From Pattern to Mind">
+<meta property="og:title" content="All physical laws are emergent">
+<meta property="og:description" content="Could a law hold exactly and still be emergent? Flip the spins in a small model and see how much of its interior you can reconstruct from the boundary.">
+<meta property="og:url" content="https://latand.github.io/from-pattern-to-mind/emergent-laws/">
+<meta property="og:image" content="https://latand.github.io/from-pattern-to-mind/emergent-laws/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pair of opposite charges on a square lattice of spins.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080c1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080c1a;--ink:#e9edfb;--soft:#c2cbe6;--mute:#a4b0cd;--mint:#5eead4;--blue:#99bef9;--gold:#f4c77b;--line:#243250;--title:"Fraunces","Playfair Display",Georgia,serif;--text:"Newsreader","Literata",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 76% 790px at 82% 2%,#10213c99,transparent),radial-gradient(ellipse 74% 900px at 0% 10%,#111f3b8c,transparent),var(--bg);font:1.27rem/1.66 var(--text);color:var(--soft);-webkit-font-smoothing:antialiased}
+body.short .full{display:none}
+a{color:var(--blue);text-decoration-color:#8ab4f877;text-underline-offset:.19em}
+a:hover{color:var(--mint)}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{color:var(--mute);font:inherit;background:none;border:0;cursor:pointer;padding:0;min-height:38px}
+button:hover:not(:disabled){color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.top, .hero{width:min(90%,1240px);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:1.5rem 0}
+.brand{display:inline-flex;align-items:center;gap:.78rem;color:var(--ink);font:400 1.22rem/1.2 var(--title);text-decoration:none}
+.brand em,h1 em{color:var(--mint)}
+.brand svg{width:33px;height:33px;flex:none}
+.choices,.toggle,.actions,.stats{display:flex;align-items:center}
+.choices{gap:2rem}
+.toggle,.actions,.stats{font:400 .94rem/1.3 var(--title)}
+.toggle button{padding:.46rem .8rem;letter-spacing:.02em;border-bottom:1px solid transparent}
+.toggle button[aria-pressed=true]{color:var(--ink);border-color:var(--mint)}
+.lang{padding:3px;border:1px solid var(--line);border-radius:22px;background:#080c1a80}
+.lang button{min-height:30px;font:500 .8rem/1 var(--title);letter-spacing:.08em;padding:6px .8rem;border-radius:20px;border:0}
+.lang button[aria-pressed=true],.lang button[aria-pressed=true]:hover{background:var(--mint);color:var(--bg)}
+.hero{display:grid;grid-template-columns:47% 49%;justify-content:space-between;align-content:center;padding:clamp(60px,6vw,95px) 0 4.4rem}
+h1,h2,p,figure{margin:0}
+h1,h2{color:var(--ink);font-family:var(--title);font-weight:380;letter-spacing:-.025em;line-height:1.05}
+h1{font-size:clamp(3.25rem,5.05vw,4.55rem);align-self:end;padding-bottom:.42em}
+html:not([lang=en]) h1{font-size:clamp(2.4rem,3.95vw,3.48rem);line-height:1.16}
+html[lang=ru] h1{font-size:min(3.57vw,3.12rem)}
+.intro{max-width:34rem;line-height:1.55;align-self:start}
+.intro p+p{margin-top:1.12rem}
+.intro p:last-child{color:var(--ink);font-style:italic}
+figure{grid-area:1 / 2 / 3 / 3;align-self:center;width:100%;min-width:0;scroll-margin:1.5rem}
+#ice .toggle{justify-content:center}
+svg#network{display:block;width:100%;height:auto;overflow:visible;background:radial-gradient(ellipse closest-side,#19356677,transparent)}
+.link{color:#97baf2}
+.stem{stroke:currentColor;stroke-width:1.2;opacity:.45}
+.tip{fill:currentColor}
+.flipped{color:#ffe3a4}
+.flipped .stem{stroke-width:2.9;opacity:1;filter:drop-shadow(0px 0px 4px #f4c77b)}
+.crosses{color:#d2e5ff}
+.stats,.actions{justify-content:center;gap:1.35rem;line-height:1.4}
+.stats{padding:.6rem 0 .75rem;color:var(--mute);flex-wrap:wrap;gap:.6em 1.4em}
+.stats b{font:500 1.1rem var(--title);font-variant-numeric:tabular-nums;color:var(--ink);margin-left:.3em}
+.stats span:last-child{border-left:1px solid var(--line);padding-left:1.4em}
+.stats #total{color:var(--mint)}
+.stats #total.negative{color:var(--gold)}
+.actions button{padding:.7rem .4rem;min-width:4rem}
+.actions #next{background:var(--mint);border-radius:40px;color:var(--bg);min-width:9.2rem;padding:.7rem 1.28rem;font-weight:500}
+.actions #next:hover:not(:disabled){background:#94fcdf}
+figcaption{color:var(--soft);font:italic 1.05rem/1.4 var(--text);text-align:center;max-width:29rem;margin:.85rem auto 0;min-height:2.85em}
+.prose,footer{width:min(90%,728px);margin:auto}
+.prose{padding-top:3.8rem;border-top:1px solid var(--line)}
+section+section{margin-top:3.4rem}
+.prose h2{font-size:clamp(1.95rem,3.4vw,2.65rem);line-height:1.17;margin-bottom:1.2rem;text-wrap:balance}
+.prose p{margin-bottom:1.22em}
+.prose em{color:var(--ink)}
+.formula{font:400 1.19rem/1.53 var(--title);text-align:center;padding:1.3em .5em;background:linear-gradient(90deg, transparent,#15354666,transparent);color:var(--mint);text-wrap:balance}
+.last{color:var(--ink);font:italic 380 clamp(1.42rem,2.7vw,1.87rem)/1.35 var(--title);border-left:2px solid var(--mint);padding:0 0 0 1em;margin-top:1.6em}
+.references{border-top:1px solid var(--line);padding-top:2.4rem}
+.references h2{font-size:1.55rem}
+.references p,footer{font-size:1.04rem;line-height:1.53;color:var(--mute)}
+.references span{display:block}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding:2.4rem 0 5.3rem;display:flex;align-items:center;gap:.8rem;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:1020px){
+.hero{display:block;width:min(90%,700px);padding:3.6rem 0 3rem}
+.intro{max-width:none}
+h1{font-size:clamp(3rem,9.4vw,4.7rem)}
+html:not([lang=en]) h1{font-size:clamp(1.85rem,7.6vw,4rem)}
+html[lang=ru] h1{font-size:min(7.2vw,3.55rem)}
+figure{margin:2.5rem auto 0;width:min(100%,630px)}
+.choices{gap:1rem}
+}
+@media(max-width:720px){
+body{font-size:1.15rem;line-height:1.6}
+.top{padding:1rem 0;gap:.6rem}
+.brand{font-size:1.02rem;gap:.44rem}
+.brand svg{width:24px;height:24px}
+.lang button{padding:.4rem .55rem;font-size:.76rem}
+.choices{display:contents}
+.modes{position:absolute;top:4.95rem;left:50%;transform:translateX(-50%);white-space:nowrap}
+.hero{display:flex;flex-direction:column;padding:4.7rem 0 2.4rem}
+.intro{display:contents}
+.intro p{line-height:1.52}
+.intro p+p{order:2}
+.hero figure{order:1;margin:1rem auto .55rem}
+h1{font-size:10.55vw;align-self:start}
+html:not([lang=en]) h1{font-size:8.4vw}
+html[lang=ru] h1{font-size:7.25vw}
+.toggle:not(.lang) button{padding:.45rem .62rem;font-size:.9rem;min-height:40px}
+.intro{line-height:1.52}
+.intro p+p{margin-top:.9em}
+
+#network{width:109%;margin:0 -4.5%}
+.stats,.actions{font-size:.91rem;gap:.8rem}
+.stats span:last-child{padding-left:.9em}
+.actions #next{min-width:0;padding:.72rem 1rem}
+.actions button{min-width:3.2rem}
+.prose{padding-top:2.5rem}
+section+section{margin-top:2.8rem}
+footer{display:grid}
+}
+@media(max-width:395px){
+.brand svg{display:none}
+.brand{font-size:.94rem}
+.lang button{padding:.4rem .48rem}
+.actions{gap:.4rem}
+.stats{font-size:.85rem;gap:.5em}
+.stats span:last-child{padding-left:.6em}
+.actions button{min-width:0}
+.actions #next{padding:.72rem .8rem}
+.stats b{margin-left:.2em}
+}
+</style>
+<script defer src="../i18n.js?v=emergent-laws"></script>
+<script defer src="ice.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#8ab4f8" stroke-width="1.2"><path d="M5 16 16 5 27 16 16 27Z M5 16H27 M16 5V27"/><g fill="#8ab4f8"><circle cx="5" cy="16" r="2"/><circle cx="27" cy="16" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="16" cy="27" r="2"/></g><circle cx="16" cy="16" r="4" fill="#5eead4" stroke="#080c1a"/></svg><span data-i18n="h1">From Pattern <em>to</em> Mind</span></a>
+  <div class="choices">
+    <div class="toggle modes" role="group" aria-label="Reading length" data-i18n-aria="aria.mode">
+      <button data-mode="short" data-i18n="mode.short">Concise</button>
+      <button data-mode="full" data-i18n="mode.full" aria-pressed="true">Full</button>
+    </div>
+    <div class="toggle lang" role="group" aria-label="Language" data-i18n-aria="aria.language">
+      <button data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+      <button data-lang="uk" lang="uk" aria-label="Українська">UK</button>
+      <button data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+    </div>
+  </div>
+</header>
+<main>
+  <article>
+    <div class="hero">
+      <h1 data-i18n="laws.heading">All physical laws<br>are <em>emergent</em></h1>
+      <div class="intro">
+        <p data-i18n="laws.lead">Say you’ve been studying two kinds of particles for a while. You’ve figured out that they can appear in pairs, move apart and annihilate each other. And as far as you can tell, charge is always conserved.</p>
+        <p data-i18n="laws.lead2">Now I give you the source code of this universe. You look for the part where I implemented charge conservation. The simulation doesn’t track a single particle. All I do is flip arrows.</p>
+        <p data-i18n="laws.lead3">I think something similar might be true of every physical law we’ve discovered.</p>
+      </div>
+      <figure id="ice" hidden>
+        <div class="toggle" role="group" aria-label="What to show" data-i18n-aria="laws.view">
+          <button data-view="particles" data-i18n="laws.particles">Particles</button>
+          <button data-view="spins" data-i18n="laws.spins" aria-pressed="true">Spins</button>
+          <button data-view="boundary" data-i18n="laws.boundary">Boundary</button>
+        </div>
+        <svg id="network" viewBox="0 0 600 355" role="img" aria-label="A square lattice of spins" data-i18n-aria="laws.model" aria-describedby="state">
+          <defs>
+            <radialGradient id="pos"><stop stop-color="#5eead4" stop-opacity=".78"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+            <radialGradient id="neg"><stop stop-color="#f4c77b" stop-opacity=".78"/><stop offset="1" stop-color="#f4c77b" stop-opacity="0"/></radialGradient>
+            <radialGradient id="halo"><stop stop-color="#a7d4ff" stop-opacity=".75"/><stop offset="1" stop-color="#8ab4f8" stop-opacity="0"/></radialGradient>
+            <radialGradient id="fade"><stop offset=".48" stop-color="white"/><stop offset=".77" stop-color="white" stop-opacity=".92"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+            <mask id="soft" maskUnits="userSpaceOnUse" x="-25" y="-10" width="650" height="380"><ellipse cx="295" cy="180" rx="320" ry="190" fill="url(#fade)"/></mask>
+          </defs>
+          <g id="lattice" mask="url(#soft)"></g>
+        </svg>
+        <div class="stats">
+          <span><span data-i18n="laws.in">In</span> <b id="inward"></b></span>
+          <span><span data-i18n="laws.out">Out</span> <b id="outward"></b></span>
+          <span><span data-i18n="laws.net">Net charge</span> <b id="total"></b></span>
+        </div>
+        <div class="actions">
+          <button id="prev" data-i18n="laws.prev">Undo</button>
+          <button id="next" data-i18n="laws.next">Flip a spin</button>
+          <button id="reset" data-i18n="laws.reset">Reset</button>
+        </div>
+        <figcaption id="state" role="status" aria-live="polite"></figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <section>
+        <h2 data-i18n="laws.experiment">Where did the particle go?</h2>
+        <div data-i18n="laws.part1"><p>Switch to <a href="#ice" data-show="particles"><em>Particles</em></a> and flip a spin. Then undo the flip, switch to <em>Spins</em> and do it again. In one view a particle moves. In the other, a single arrow turns around.</p><p>Four arrows meet at each site. I call a site neutral when two point in and two point out. Three in and one out gives it a charge of +1. One in and three out gives it −1.</p></div>
+        <div class="full" data-i18n="laws.part2"><p>Take an arrow between two neutral sites and reverse it. One site gains an incoming arrow and the other loses one. So you get a pair. Flip the next arrow along the row and the first positive site goes back to being neutral. Its neighbor now has the extra incoming arrow. Which part of the particle traveled from one site to the other?</p></div>
+        <div data-i18n="laws.part3"><p>This is a flat illustration of an idea from <a href="https://arxiv.org/abs/0710.5515">spin ice</a>. In the crystal, magnetic moments sit at the corners of tetrahedra. At low temperatures their interactions favor two pointing in and two pointing out of each tetrahedron. Violations of that arrangement can move apart and behave like magnetic charges.</p></div>
+        <div class="full" data-i18n="laws.part4"><p>I chose the sequence of flips here so you can follow one defect. The counting works for any sequence. Explaining why a material favors certain arrangements, or how much energy it takes to separate the defects, requires the physics of the material. You can’t get that from counting arrows.</p></div>
+      </section>
+      <section>
+        <h2 data-i18n="laws.interface">How much of the inside can I throw away?</h2>
+        <div data-i18n="laws.count"><p>Draw a line around a few sites and add up their charges. Every arrow entirely inside the line gets counted twice, once going out of one site and once coming into another. Those contributions cancel. All you need are the arrows crossing the line.</p></div>
+        <p class="formula" data-i18n="laws.formula">Charge inside = (arrows in − arrows out) / 2</p>
+        <div data-i18n="laws.count2"><p>Switch to <a href="#ice" data-show="boundary"><em>Boundary</em></a>. You can get the total charge exactly. You can’t even tell whether there are any particles inside when that total is zero.</p></div>
+        <div data-i18n="laws.count3"><p>That’s what I mean by an interface. If I want to predict how the total charge will change, I only need to track the flips across the boundary. If I want to predict <em>which</em> boundary spin will flip next, suddenly a lot of the information I threw away could matter again.</p></div>
+      </section>
+      <section>
+        <h2 data-i18n="laws.claim">Why do I think this goes further?</h2>
+        <div data-i18n="laws.idea1"><p>We’re quite comfortable saying a particle can be a pattern of interactions between other things. I don’t see why we’d stop there. The things interacting at the next level could themselves be patterns, and the regularities in how they interact could have an explanation at yet another scale.</p></div>
+        <div class="full" data-i18n="laws.idea2"><p>And the same law can survive a change of ingredients. Near their critical points, the difference in density between a liquid and its vapor and the spontaneous magnetization of certain magnets go to zero with the <a href="https://link.springer.com/article/10.1007/s13194-019-0260-x">same exponent</a>. How much could you infer about the ingredients if that exponent was all you could measure?</p></div>
+        <div class="full" data-i18n="laws.idea3"><p>In some quantum spin models even the <a href="https://arxiv.org/abs/cond-mat/0305401">equations describing the collective behavior</a> at low energies take the form of Maxwell’s equations. Whether electromagnetism in our own vacuum has a similar origin is open.</p></div>
+      </section>
+      <section>
+        <h2 data-i18n="laws.objection">But you still programmed the arrows.</h2>
+        <div data-i18n="laws.end1"><p>Yes. I supplied the connections, decided what an arrow could do and picked the order of the flips. If I explain each of those choices with another simulation, you can ask me the same question again.</p><p>I think of physical laws as descriptions of regularities in how things interact. Even if that’s right, one of those regularities could still be fundamental. The word <em>all</em> is my bet that none of them is.</p></div>
+        <div data-i18n="laws.end2"><p>What I’d like to work out is how to tell which details of an interaction I can change without affecting the law that emerges. In this little universe I can rearrange every spin inside the boundary and get the same total charge. Now cut one of those connections so the arrow ends halfway to the next site. There’s no second site to cancel its contribution. Suddenly I can be wrong about the charge inside.</p></div>
+        <p class="last" data-i18n="laws.last">For a law we currently consider fundamental, what would be the equivalent of cutting that one connection?</p>
+      </section>
+      <section class="references">
+        <h2 data-i18n="laws.refs">Further reading</h2>
+        <p>Castelnovo, Moessner &amp; Sondhi (2008). <a href="https://arxiv.org/abs/0710.5515">Magnetic Monopoles in Spin Ice</a>.<span data-i18n="laws.read1">How a pair of magnetic defects can separate in spin ice.</span></p>
+        <p>Morris et al. (2009). <a href="https://arxiv.org/abs/1011.1174">Dirac Strings and Magnetic Monopoles in Spin Ice Dy₂Ti₂O₇</a>.<span data-i18n="laws.read2">What neutron scattering experiments found in a spin ice crystal.</span></p>
+        <p>Rehn &amp; Moessner (2016). <a href="https://pubmed.ncbi.nlm.nih.gov/27458263/">Maxwell electromagnetism as an emergent phenomenon in condensed matter</a>.<span data-i18n="laws.read3">How Maxwell’s equations arise in models of interacting spins.</span></p>
+      </section>
+    </div>
+  </article>
+</main>
+<footer><span data-i18n="laws.back">Read the original essay</span><a href="../" data-i18n="doc.title">From Pattern to Mind</a></footer>
+</body>
+</html>

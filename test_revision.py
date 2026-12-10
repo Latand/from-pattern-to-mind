@@ -74,13 +74,27 @@ class RevisionTests(unittest.TestCase):
         js=(ROOT/'i18n.js').read_text(encoding='utf-8')
         actual=json.loads(js.split('const I18N = ',1)[1].rsplit(';',1)[0])
         self.assertEqual(actual,self.locales)
+    def test_companion_page(self):
+        page = (ROOT/'emergent-laws/index.html').read_text(encoding='utf-8')
+        parsed = self.module.ContentRanges(page)
+        for start, end, key in parsed.prose:
+            self.assertEqual(page[start:end], self.locales['en'][key], key)
+        for strings in self.locales.values():
+            self.assertEqual(strings['laws.title'], strings['laws.link'])
+            for key in ['laws.part1', 'laws.count2', 'laws.part3', 'laws.idea2', 'laws.idea3']:
+                self.assertEqual(re.findall(r'href="([^"]+)"',strings[key]),
+                                 re.findall(r'href="([^"]+)"',self.locales['en'][key]))
+        self.assertIn('href="emergent-laws/"',(ROOT/'index.html').read_text(encoding='utf-8'))
+        self.assertIn('href="../"',page)
     def test_build_is_idempotent(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)
             for name in ['index.html','en.json','uk.json','ru.json','diagram.json']:
                 shutil.copy2(ROOT/name,p/name)
+            (p/'emergent-laws').mkdir()
+            shutil.copy2(ROOT/'emergent-laws/index.html',p/'emergent-laws/index.html')
             self.module.build(p)
-            first={name:(p/name).read_bytes() for name in ('index.html','i18n.js')}
+            first={name:(p/name).read_bytes() for name in ('index.html','i18n.js','emergent-laws/index.html')}
             self.module.build(p)
             for name,data in first.items(): self.assertEqual(data,(p/name).read_bytes(),name)
 
